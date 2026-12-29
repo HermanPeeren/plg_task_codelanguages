@@ -25,6 +25,8 @@ src/
       Store/TranslationQueue.php       interface; DatabaseTranslationQueue for Translator Feedback
 tests/Unit                             PHPUnit, no Joomla, no database
 tests/cypress                          specs against the development site
+tools/add-update.php                   adds a release to updates.xml
+updates.xml                            the update server (Joomla reads it from main)
 ```
 
 ## Translator Feedback
@@ -48,6 +50,15 @@ It reads and writes `#__translations_queue_states`, so look at it again when tha
 
 `composer test`, `composer analyse`, `composer cs`, `composer cs-fix`, `composer audit`,
 `composer build`, `composer install-local`, `npx cypress run`.
+
+## Releasing
+
+Raise `<version>` in `src/codelanguages.xml`, go through the checklist in
+[security-review.md](security-review.md) and update its *Last full review* line, push main, and then
+push a tag `v<version>`. The release workflow runs the checks, builds the package, attaches it to a
+GitHub release, and adds the version with its SHA-512 to `updates.xml` on main, from where sites
+with the plugin get the update. Pull main afterwards. Do not remove a release or its zip while
+`updates.xml` still names it.
 
 ## Known limits
 

@@ -1,7 +1,8 @@
 name: Release
 
 # Pushing a tag v<version> is the whole release procedure: the checks run, the
-# package is built and attached to a GitHub release.
+# package is built and attached to a GitHub release, and updates.xml on main gets
+# the new version, so sites with the plugin see the update.
 on:
   push:
     tags:
@@ -16,12 +17,14 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: zip, curl
+          extensions: zip, curl, dom
           coverage: none
 
       - name: The tag must match the manifest
@@ -115,3 +118,16 @@ jobs:
             build/plg_task_codelanguages-*.zip \
             --title "Code Languages $GITHUB_REF_NAME" \
             --generate-notes
+
+      # Joomla reads updates.xml from main (see <updateservers> in the manifest).
+      - name: Announce the release on the update server
+        run: |
+          cp build/plg_task_codelanguages-*.zip /tmp/
+          git checkout main
+          git pull --ff-only origin main
+          php tools/add-update.php /tmp/plg_task_codelanguages-${GITHUB_REF_NAME#v}.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates.xml
+          git commit -m "updates.xml: ${GITHUB_REF_NAME}"
+          git push origin main

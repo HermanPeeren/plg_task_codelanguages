@@ -1,6 +1,6 @@
 # Security review
 
-Last full review: 0.1.0, 2026-12-29.
+Last full review: 0.1.1, 2026-12-29.
 
 ## What is input here
 
@@ -12,6 +12,7 @@ Last full review: 0.1.0, 2026-12-29.
   only, and stays as it was when a regular expression fails.
 
 There are no frontend entry points, no uploads, no requests to other sites, no use of superglobals.
+Updates are fetched by Joomla itself, over https from GitHub.
 
 ## Points checked
 
@@ -21,6 +22,7 @@ There are no frontend entry points, no uploads, no requests to other sites, no u
 | XSS | no output; a class name is added from a fixed list or a checked correction |
 | Files | one CSV file with a fixed name, in the site's own log folder |
 | CSV formulas | cells with text from articles that start with `=`, `+`, `-` or `@` get a quote |
+| Updates | `updates.xml` has the SHA-512 of each package, which Joomla checks after downloading |
 | Access | the Task Scheduler's own permissions |
 | Denial of service | a time budget per run; one group of articles in memory at a time |
 

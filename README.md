@@ -25,6 +25,12 @@ A block with a link or other formatting in it is left alone, because highlightin
 Articles that are open in an editor or in the trash are skipped. So is an original that is not published
 while its translations are, because Translator Feedback would unpublish these when it is saved.
 
+## Installing
+
+Download the zip of the latest [release](https://github.com/HermanPeeren/plg_task_codelanguages/releases)
+and install it in **System > Install > Extensions**. From version 0.1.1 on, updates come through
+Joomla's update system; 0.1.0 has no update server, so install the newer zip over it once.
+
 ## Using it
 
 1. Create the task and leave **Dry Run** on. Run it. It changes nothing, but writes
