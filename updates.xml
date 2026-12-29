@@ -6,4 +6,23 @@
 	The release workflow adds an <update> for every release (tools/add-update.php).
 -->
 <updates>
+  <update>
+    <name>plg_task_codelanguages</name>
+    <description>Task plugin plg_task_codelanguages 0.1.1</description>
+    <element>codelanguages</element>
+    <type>plugin</type>
+    <folder>task</folder>
+    <client>site</client>
+    <version>0.1.1</version>
+    <infourl title="plg_task_codelanguages">https://github.com/HermanPeeren/plg_task_codelanguages/releases/tag/v0.1.1</infourl>
+    <downloads>
+      <downloadurl type="full" format="zip">https://github.com/HermanPeeren/plg_task_codelanguages/releases/download/v0.1.1/plg_task_codelanguages-0.1.1.zip</downloadurl>
+    </downloads>
+    <sha512>5109d2416bd2ce8654f3c89558eb2debf3c74f792aa7edbc9aadba3ff0837413b11b3ee3baefd0ec3b49cce61a9a3285ca529a31afbf2ef517ec940817ac3857</sha512>
+    <tags>
+      <tag>stable</tag>
+    </tags>
+    <targetplatform name="joomla" version="6\.[1-9]"/>
+    <php_minimum>8.3</php_minimum>
+  </update>
 </updates>
